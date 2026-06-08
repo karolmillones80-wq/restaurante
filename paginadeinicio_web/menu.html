@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <title>Menú - Restaurante FJDELAZONA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-wrap">
+            <div class="wrap-logo-header">
+                <a href="index.html" class="logo-header">Restaurante De FJDELAZONA</a>
+            </div>
+            <div class="wrap-nav-header">
+                <nav class="nav-header">
+                    <input type="checkbox" id="check">
+                    <label for="check" class="checkbtn">
+                        <i class="toggle-menu">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMzg0IDM4NCI+PHBhdGggZD0iTTM2OCAzMkgxNmMtOC44NCAwLTE2LTcuMTYtMTYtMTZTNy4xNiAwIDE2IDBoMzUyYzguODQgMCAxNiA3LjE2IDE2IDE2cy03LjE2IDE2LTE2IDE2em0wIDEyMi42N0gxNmMtOC44NCAwLTE2LTcuMTYtMTYtMTZzNy4xNi0xNiAxNi0xNmgzNTJjOC44NCAwIDE2IDcuMTYgMTYgMTZzLTcuMTYgMTYtMTYgMTZ6bTAgMTIyLjY2SDE2Yy04Ljg0IDAtMTYtNy4xNi0xNi0xNnM3LjE2LTE2IDE2LTE2aDM1MmM4Ljg0IDAgMTYgNy4xNiAxNiAxNnMtNy4xNiAxNi0xNiAxNjoiLz48L3N2Zz4=" alt="Menú">
+                        </i>
+                    </label>
+                    <ul class="main-menu">
+                        <li class="menu-item"><a href="index.html">Inicio</a></li>
+                        <li class="menu-item"><a href="nosotros.html">Nosotros</a></li>
+                        <li class="menu-item"><a href="menu.html">Menú</a></li>
+                        <li class="menu-item"><a href="promociones.html">Promociones</a></li>
+                        <li class="menu-item"><a href="ubicacion.html">Ubicación</a></li>
+                        <li class="menu-item"><a id="nav-main-contact" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="menu-section" style="margin-top: 60px;">
+        <div class="menu-header">
+            <h2>Nuestro Menú</h2>
+            <p>Descubre nuestros deliciosos platos preparados con ingredientes frescos</p>
+        </div>
+
+        <div class="wrap column-4 columns">
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/ajidegallina.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Aji de Gallina</h3>
+                    <p>Delicioso plato peruano con pollo desmenuzado en salsa cremosa de ají amarillo, nueces y queso. Acompañado de papa y aceituna negra.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/30</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/causalimeña.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Causa Limeña</h3>
+                    <p>Puré de papa amarilla con limón, relleno de pollo o atún. Decorada elegantemente con huevo cocido y aceituna. Refrescante y deliciosa.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/35</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/ceviche-bg.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Ceviche</h3>
+                    <p>Pescado fresco marinado en limón con cebolla roja, cilantro, tomate y ají amarillo. Un clásico peruano que te transportará a las costas.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/58</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/lomo-saltado.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Lomo Saltado</h3>
+                    <p>Carne de res premium salteada con cebolla roja, tomate y ají amarillo. Acompañado de papas fritas crujientes y arroz blanco.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/39</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/anticucho.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Anticuchos</h3>
+                    <p>Brochetas de corazón de res marinadas en ají panca y especias. Acompañadas con papas al huancaíno y maíz. Una delicia tradicional.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/40</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/tiradito.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Tiradito</h3>
+                    <p>Pescado fresco cortado en láminas finas con limón fresco y ají amarillo. Una versión moderna del ceviche peruano sofisticado.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/45</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/papaalahuancaina.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Papa a la Huancaína</h3>
+                    <p>Papas amarillas cocidas cubierta con salsa cremosa de ají amarillo, queso fresco y leche. Acompañada con huevo y aceituna.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/25</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta-rest" style="background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(restaurante_web/rocotorelleno.jpg) center; background-size: cover;">
+                <div class="wrap-text_tarjeta-rest">
+                    <h3>Rocoto Relleno</h3>
+                    <p>Rocoto fresco relleno de carne picada, especias y huevo. Cubierto con salsa de queso y al horno. Plato picante y sabroso.</p>
+                    <div class="cta-wrap_tarjeta-rest">
+                        <div class="precio_tarjeta-rest"><span>S/35</span></div>
+                        <div class="cta_tarjeta-rest"><a href="pedido.html">Pedir ahora</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="wrap" style="margin: 40px auto; text-align: center;">
+        <a href="index.html" class="btn-volver-grande">← Volver al Inicio</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

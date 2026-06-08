@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <title>Promociones - Restaurante FJDELAZONA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .promocion-estado {
+            text-align: center;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 600px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .promocion-activa {
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        .promocion-inactiva {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        .promocion-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 40px auto;
+        }
+        .promocion-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .promocion-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .promocion-header {
+            background: linear-gradient(135deg, rgba(17, 103, 153, 0.9), rgba(3, 28, 43, 0.9));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .promocion-header h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+        }
+        .promocion-header .fecha {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .promocion-body {
+            padding: 2rem;
+        }
+        .promocion-descuento {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .promocion-descripcion {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        .promocion-boton {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(17, 103, 153, 0.9), rgba(3, 28, 43, 0.9));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        .promocion-boton:hover:not(:disabled) {
+            background: linear-gradient(135deg, rgba(17, 103, 153, 1), rgba(3, 28, 43, 1));
+            transform: scale(1.02);
+        }
+        .promocion-boton:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        @media (max-width: 1024px) {
+            .promocion-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-wrap">
+            <div class="wrap-logo-header">
+                <a href="index.html" class="logo-header">Restaurante De FJDELAZONA</a>
+            </div>
+            <div class="wrap-nav-header">
+                <nav class="nav-header">
+                    <input type="checkbox" id="check">
+                    <label for="check" class="checkbtn">
+                        <i class="toggle-menu">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMzg0IDM4NCI+PHBhdGggZD0iTTM2OCAzMkgxNmMtOC44NCAwLTE2LTcuMTYtMTYtMTZTNy4xNiAwIDE2IDBoMzUyYzguODQgMCAxNiA3LjE2IDE2IDE2cy03LjE2IDE2LTE2IDE2em0wIDEyMi42N0gxNmMtOC44NCAwLTE2LTcuMTYtMTYtMTZzNy4xNi0xNiAxNi0xNmgzNTJjOC44NCAwIDE2IDcuMTYgMTYgMTZzLTcuMTYgMTYtMTYgMTZ6bTAgMTIyLjY2SDE2Yy04Ljg0IDAtMTYtNy4xNi0xNi0xNnM3LjE2LTE2IDE2LTE2aDM1MmM4Ljg0IDAgMTYgNy4xNiAxNiAxNnMtNy4xNiAxNi0xNiAxNzoiLz48L3N2Zz4=" alt="Menú">
+                        </i>
+                    </label>
+                    <ul class="main-menu">
+                        <li class="menu-item"><a href="index.html">Inicio</a></li>
+                        <li class="menu-item"><a href="nosotros.html">Nosotros</a></li>
+                        <li class="menu-item"><a href="menu.html">Menú</a></li>
+                        <li class="menu-item"><a href="promociones.html">Promociones</a></li>
+                        <li class="menu-item"><a href="ubicacion.html">Ubicación</a></li>
+                        <li class="menu-item"><a id="nav-main-contact" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN PROMOCIONES -->
+    <section class="menu-section" style="margin-top: 60px;">
+        <div class="menu-header">
+            <h2>Promociones Especiales</h2>
+            <p>Disfruta de nuestras increíbles ofertas</p>
+        </div>
+
+        <!-- ESTADO DE PROMOCIONES -->
+        <div id="estadoPromocion" class="promocion-estado">
+            Cargando estado de promociones...
+        </div>
+
+        <div class="wrap">
+            <div class="promocion-cards">
+                <!-- PROMOCIÓN LUNES Y SÁBADO -->
+                <div class="promocion-card">
+                    <div class="promocion-header">
+                        <h3>Descuento Especial</h3>
+                        <div class="fecha">Lunes y Sábado</div>
+                    </div>
+                    <div class="promocion-body">
+                        <div class="promocion-descuento">30% OFF</div>
+                        <p class="promocion-descripcion">
+                            ¡Disfruta de 30% de descuento en todos nuestros platos principales los lunes y sábados! Una excelente oportunidad para probar nuestros mejores platos a un precio inmejorable.
+                        </p>
+                        <button class="promocion-boton" id="btn-promo-lunes">No disponible hoy</button>
+                    </div>
+                </div>
+
+                <!-- PROMOCIÓN COMBO FAMILIAR -->
+                <div class="promocion-card">
+                    <div class="promocion-header">
+                        <h3>Combo Familiar</h3>
+                        <div class="fecha">Disponible siempre</div>
+                    </div>
+                    <div class="promocion-body">
+                        <div class="promocion-descuento">S/ 150</div>
+                        <p class="promocion-descripcion">
+                            Combo para 4 personas: 2 platos principales, 1 entrada, bebidas y postres. Perfecto para disfrutar en familia. ¡Válido todos los días!
+                        </p>
+                        <a href="pedido.html" class="promocion-boton">Ordenar ahora</a>
+                    </div>
+                </div>
+
+                <!-- PROMOCIÓN ADICIONAL -->
+                <div class="promocion-card">
+                    <div class="promocion-header">
+                        <h3>Happy Hour</h3>
+                        <div class="fecha">Lunes a Viernes 5-7 PM</div>
+                    </div>
+                    <div class="promocion-body">
+                        <div class="promocion-descuento">20% DESC</div>
+                        <p class="promocion-descripcion">
+                            Descuento especial en bebidas y entradas. Disfruta de nuestros tragos premium a precio de amigo. ¡Solo de 5 a 7 PM de lunes a viernes!
+                        </p>
+                        <button class="promocion-boton" id="btn-happy-hour">Ver más detalles</button>
+                    </div>
+                </div>
+
+                <!-- PROMOCIÓN ESTUDIANTES -->
+                <div class="promocion-card">
+                    <div class="promocion-header">
+                        <h3>Descuento Estudiantes</h3>
+                        <div class="fecha">Con carnet válido</div>
+                    </div>
+                    <div class="promocion-body">
+                        <div class="promocion-descuento">15% DESC</div>
+                        <p class="promocion-descripcion">
+                            Los estudiantes reciben 15% de descuento en todo el menú presentando su carnet válido. ¡Una manera de apoyar a los que estudian duro!
+                        </p>
+                        <a href="pedido.html" class="promocion-boton">Aprovechar oferta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTÓN VOLVER -->
+    <div class="wrap" style="margin: 40px auto; text-align: center;">
+        <a href="index.html" class="btn-volver-grande">← Volver al Inicio</a>
+    </div>
+
+    <script>
+        function verificarPromocion() {
+            const hoy = new Date();
+            const diaSemana = hoy.getDay();
+            const esLunesOSabado = (diaSemana === 1 || diaSemana === 6);
+            const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            const nombreDia = dias[diaSemana];
+            const estadoDiv = document.getElementById('estadoPromocion');
+            const btnPromo = document.getElementById('btn-promo-lunes');
+            
+            if (esLunesOSabado) {
+                estadoDiv.innerHTML = `✓ ¡Hoy es <strong>${nombreDia}</strong>! Las promociones especiales están <strong>ACTIVAS</strong> 🎉`;
+                estadoDiv.classList.add('promocion-activa');
+                btnPromo.textContent = '🎯 Aprovechar Descuento 30%';
+                btnPromo.disabled = false;
+                btnPromo.onclick = function() { window.location.href = 'pedido.html'; };
+            } else {
+                estadoDiv.innerHTML = `Hoy es <strong>${nombreDia}</strong>. Las promociones especiales están disponibles <strong>Lunes y Sábado</strong> ⏰`;
+                estadoDiv.classList.add('promocion-inactiva');
+                btnPromo.textContent = 'No disponible hoy';
+                btnPromo.disabled = true;
+            }
+
+            // Happy Hour
+            const hora = hoy.getHours();
+            const btnHappyHour = document.getElementById('btn-happy-hour');
+            if (diaSemana >= 1 && diaSemana <= 5 && hora >= 17 && hora < 19) {
+                btnHappyHour.textContent = '🍹 Happy Hour ACTIVO - Ordenar';
+                btnHappyHour.disabled = false;
+                btnHappyHour.onclick = function() { window.location.href = 'pedido.html'; };
+            } else {
+                btnHappyHour.textContent = 'Próximo: Lun-Vie 5-7 PM';
+                btnHappyHour.disabled = true;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', verificarPromocion);
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

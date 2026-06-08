@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <title>Contacto - Restaurante FJDELAZONA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* RESUMEN DE OPINIONES */
+        .opiniones-resumen {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .resumen-contenedor {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .resumen-puntuacion {
+            text-align: center;
+        }
+
+        .resumen-calificacion {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: rgba(17, 103, 153, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .resumen-estrellas {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .resumen-total {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .resumen-barras {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .barra-fila {
+            display: grid;
+            grid-template-columns: 30px 1fr 40px;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .barra-estrellas {
+            font-size: 0.9rem;
+            color: #FFD700;
+            text-align: center;
+            min-width: 30px;
+        }
+
+        .barra-progreso {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .barra-relleno {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .barra-cantidad {
+            text-align: right;
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: bold;
+            min-width: 40px;
+        }
+
+        /* LISTA DE OPINIONES */
+        .opiniones-lista {
+            margin-top: 40px;
+        }
+
+        .opinion-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid rgba(17, 103, 153, 0.9);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .opinion-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .opinion-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .opinion-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(17, 103, 153, 0.9), rgba(3, 28, 43, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .opinion-info {
+            flex: 1;
+        }
+
+        .opinion-nombre {
+            font-weight: bold;
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .opinion-fecha {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .opinion-calificacion {
+            font-size: 1.1rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .opinion-texto {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .sin-opiniones {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .formulario-opinion {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: rgba(17, 103, 153, 0.9);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: system-ui;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(17, 103, 153, 0.9);
+            box-shadow: 0 0 8px rgba(17, 103, 153, 0.2);
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(17, 103, 153, 0.9), rgba(3, 28, 43, 0.9));
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-enviar:hover {
+            background: linear-gradient(135deg, rgba(17, 103, 153, 1), rgba(3, 28, 43, 1));
+            transform: scale(1.02);
+        }
+
+        .mensaje-exito {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: none;
+            border: 2px solid #c3e6cb;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .opiniones-section {
+            background: #f9f9f9;
+            padding: 40px 0;
+        }
+
+        .opiniones-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, rgba(17, 103, 153, 0.9), rgba(3, 28, 43, 0.9));
+            padding: 40px 20px;
+            border-radius: 10px;
+        }
+
+        .opiniones-header h2 {
+            font-size: 2rem;
+            color: white;
+            margin: 0 0 10px 0;
+        }
+
+        .opiniones-header p {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .contacto-section {
+            background: white;
+            padding: 40px 0;
+        }
+
+        .contacto-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, rgba(17, 103, 153, 0.9), rgba(3, 28, 43, 0.9));
+            padding: 40px 20px;
+            border-radius: 10px;
+        }
+
+        .contacto-header h2 {
+            font-size: 2rem;
+            color: white;
+            margin: 0 0 10px 0;
+        }
+
+        .contacto-header p {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .contacto-info {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .whatsapp-boton-principal {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-boton-principal:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-contenido {
+            margin-left: 20px;
+        }
+
+        .whatsapp-contenido h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-contenido p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .contacto-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contacto-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-item:hover {
+            border-color: rgba(17, 103, 153, 0.9);
+            box-shadow: 0 4px 15px rgba(17, 103, 153, 0.1);
+        }
+
+        .contacto-icon {
+            margin-right: 15px;
+        }
+
+        .contacto-texto h3 {
+            margin: 0 0 8px 0;
+            color: rgba(17, 103, 153, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .contacto-texto p {
+            margin: 0;
+        }
+
+        .contacto-texto a {
+            color: rgba(17, 103, 153, 0.9);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contacto-texto a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .resumen-contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            .contacto-card {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-boton-principal {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .whatsapp-contenido {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-wrap">
+            <div class="wrap-logo-header">
+                <a href="index.html" class="logo-header">Restaurante De FJDELAZONA</a>
+            </div>
+            <div class="wrap-nav-header">
+                <nav class="nav-header">
+                    <input type="checkbox" id="check">
+                    <label for="check" class="checkbtn">
+                        <i class="toggle-menu">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMzg0IDM4NCI+PHBhdGggZD0iTTM2OCAzMkgxNmMtOC44NCAwLTE2LTcuMTYtMTYtMTZTNy4xNiAwIDE2IDBoMzUyYzguODQgMCAxNiA3LjE2IDE2IDE2cy03LjE2IDE2LTE2IDE2em0wIDEyMi42N0gxNmMtOC44NCAwLTE2LTcuMTYtMTYtMTZzNy4xNi0xNiAxNi0xNmgzNTJjOC44NCAwIDE2IDcuMTYgMTYgMTZzLTcuMTYgMTYtMTYgMTZ6bTAgMTIyLjY2SDE2Yy04Ljg0IDAtMTYtNy4xNi0xNi0xNnM3LjE2LTE2IDE2LTE2aDM1MmM4Ljg0IDAgMTYgNy4xNiAxNiAxNnMtNy4xNiAxNi0xNiAxNjoiLz48L3N2Zz4=" alt="Menú">
+                        </i>
+                    </label>
+                    <ul class="main-menu">
+                        <li class="menu-item"><a href="index.html">Inicio</a></li>
+                        <li class="menu-item"><a href="nosotros.html">Nosotros</a></li>
+                        <li class="menu-item"><a href="menu.html">Menú</a></li>
+                        <li class="menu-item"><a href="promociones.html">Promociones</a></li>
+                        <li class="menu-item"><a href="ubicacion.html">Ubicación</a></li>
+                        <li class="menu-item"><a id="nav-main-contact" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section class="contacto-section" style="margin-top: 60px;">
+        <div class="contacto-header">
+            <h2>Contacto</h2>
+            <p>¿Preguntas? Estamos aquí para ayudarte</p>
+        </div>
+
+        <div class="wrap">
+            <div class="contacto-info">
+                <a href="https://wa.link/hkr0s1" target="_blank" class="whatsapp-boton-principal">
+                    <img src="contacto/whats-web.jpg" alt="WhatsApp" style="width: 70px; height: 70px;">
+                    <div class="whatsapp-contenido">
+                        <h3>¡Pedir Ahora por WhatsApp!</h3>
+                        <p>+51 937657102</p>
+                    </div>
+                </a>
+
+                <div class="contacto-card">
+                    <div class="contacto-item">
+                        <div class="contacto-icon">
+                            <img src="contacto/corre-web.jpg" alt="Correo" style="width: 60px; height: 60px;">
+                        </div>
+                        <div class="contacto-texto">
+                            <h3>Correo</h3>
+                            <p><a href="mailto:millonesjorge4@gmail.com">millonesjorge4@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-item">
+                        <div class="contacto-icon">
+                            <img src="https://img.icons8.com/color/96/000000/phone.png" alt="Teléfono" style="width: 60px; height: 60px;">
+                        </div>
+                        <div class="contacto-texto">
+                            <h3>Teléfono</h3>
+                            <p><a href="tel:+51937657102">+51 937657102</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN OPINIONES -->
+    <section class="opiniones-section">
+        <div class="wrap">
+            <div class="opiniones-header">
+                <h2>Deja tu Opinión</h2>
+                <p>Queremos conocer tu experiencia en nuestro restaurante</p>
+            </div>
+
+            <form class="formulario-opinion" id="formulario-opinion">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo:</label>
+                    <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="calificacion">Calificación:</label>
+                    <select id="calificacion" name="calificacion" required>
+                        <option value="">Selecciona una calificación</option>
+                        <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                        <option value="4">⭐⭐⭐⭐ Muy Bueno</option>
+                        <option value="3">⭐⭐⭐ Bueno</option>
+                        <option value="2">⭐⭐ Regular</option>
+                        <option value="1">⭐ Malo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="opinion">Tu Opinión:</label>
+                    <textarea id="opinion" name="opinion" placeholder="Cuéntanos tu experiencia..." rows="6" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar Opinión</button>
+            </form>
+
+            <div id="mensaje-exito" class="mensaje-exito">
+                ✓ ¡Gracias por tu opinión! Nos alegra haber sido parte de tu experiencia.
+            </div>
+
+            <!-- RESUMEN DE OPINIONES (ESTILO GOOGLE) -->
+            <div id="resumen-opiniones" class="opiniones-resumen" style="display: none;">
+                <div class="resumen-contenedor">
+                    <div class="resumen-puntuacion">
+                        <div class="resumen-calificacion" id="resumen-promedio">0.0</div>
+                        <div class="resumen-estrellas" id="resumen-estrellas">⭐</div>
+                        <div class="resumen-total">Basado en <span id="resumen-total">0</span> opiniones</div>
+                    </div>
+
+                    <div class="resumen-barras">
+                        <div class="barra-fila">
+                            <div class="barra-estrellas">5⭐</div>
+                            <div class="barra-progreso">
+                                <div class="barra-relleno" id="barra-5" style="width: 0%"></div>
+                            </div>
+                            <div class="barra-cantidad" id="cantidad-5">0</div>
+                        </div>
+                        <div class="barra-fila">
+                            <div class="barra-estrellas">4⭐</div>
+                            <div class="barra-progreso">
+                                <div class="barra-relleno" id="barra-4" style="width: 0%"></div>
+                            </div>
+                            <div class="barra-cantidad" id="cantidad-4">0</div>
+                        </div>
+                        <div class="barra-fila">
+                            <div class="barra-estrellas">3⭐</div>
+                            <div class="barra-progreso">
+                                <div class="barra-relleno" id="barra-3" style="width: 0%"></div>
+                            </div>
+                            <div class="barra-cantidad" id="cantidad-3">0</div>
+                        </div>
+                        <div class="barra-fila">
+                            <div class="barra-estrellas">2⭐</div>
+                            <div class="barra-progreso">
+                                <div class="barra-relleno" id="barra-2" style="width: 0%"></div>
+                            </div>
+                            <div class="barra-cantidad" id="cantidad-2">0</div>
+                        </div>
+                        <div class="barra-fila">
+                            <div class="barra-estrellas">1⭐</div>
+                            <div class="barra-progreso">
+                                <div class="barra-relleno" id="barra-1" style="width: 0%"></div>
+                            </div>
+                            <div class="barra-cantidad" id="cantidad-1">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LISTA DE OPINIONES GUARDADAS -->
+            <div class="opiniones-lista">
+                <h3 style="text-align: center; color: rgba(17, 103, 153, 0.9); margin-top: 50px; margin-bottom: 30px;">
+                    Lo que dicen nuestros clientes
+                </h3>
+                <div id="opiniones-container">
+                    <div class="sin-opiniones">Cargando opiniones...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTÓN VOLVER -->
+    <div class="wrap" style="margin: 40px auto; text-align: center;">
+        <a href="index.html" class="btn-volver-grande">← Volver al Inicio</a>
+    </div>
+
+    <script>
+        // Función para obtener la inicial del nombre
+        function obtenerInicial(nombre) {
+            return nombre.charAt(0).toUpperCase();
+        }
+
+        // Función para generar estrellas
+        function generarEstrellas(calificacion) {
+            return '⭐'.repeat(calificacion);
+        }
+
+        // Función para formatear fecha
+        function formatearFecha(fecha) {
+            const date = new Date(fecha);
+            const hoy = new Date();
+            const ayer = new Date(hoy);
+            ayer.setDate(ayer.getDate() - 1);
+
+            if (date.toDateString() === hoy.toDateString()) {
+                return 'Hace un momento';
+            } else if (date.toDateString() === ayer.toDateString()) {
+                return 'Hace 1 día';
+            } else {
+                const dias = Math.floor((hoy - date) / (1000 * 60 * 60 * 24));
+                if (dias < 30) {
+                    return `Hace ${dias} día${dias > 1 ? 's' : ''}`;
+                } else if (dias < 365) {
+                    const meses = Math.floor(dias / 30);
+                    return `Hace ${meses} mes${meses > 1 ? 'es' : ''}`;
+                } else {
+                    const años = Math.floor(dias / 365);
+                    return `Hace ${años} año${años > 1 ? 's' : ''}`;
+                }
+            }
+        }
+
+        // Actualizar resumen de opiniones
+        function actualizarResumen(stats) {
+            if (stats.total == 0) {
+                document.getElementById('resumen-opiniones').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('resumen-opiniones').style.display = 'block';
+            
+            const promedio = (stats.promedio).toFixed(1);
+            document.getElementById('resumen-promedio').textContent = promedio;
+            document.getElementById('resumen-estrellas').textContent = generarEstrellas(Math.round(stats.promedio));
+            document.getElementById('resumen-total').textContent = stats.total;
+
+            // Calcular porcentajes y llenar barras
+            const estrellas = [5, 4, 3, 2, 1];
+            estrellas.forEach(estrella => {
+                const cantidad = stats['estrellas_' + estrella];
+                const porcentaje = (cantidad / stats.total) * 100;
+                
+                document.getElementById('barra-' + estrella).style.width = porcentaje + '%';
+                document.getElementById('cantidad-' + estrella).textContent = cantidad;
+            });
+        }
+
+        // Cargar opiniones al abrir la página
+        function cargarOpiniones() {
+            fetch('guardar_opinion.php', {
+                method: 'GET'
+            })
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('opiniones-container');
+                
+                if (data.estadisticas) {
+                    actualizarResumen(data.estadisticas);
+                }
+                
+                if (data.opiniones && data.opiniones.length > 0) {
+                    container.innerHTML = '';
+                    data.opiniones.forEach(opinion => {
+                        const opinionHTML = `
+                            <div class="opinion-card">
+                                <div class="opinion-header">
+                                    <div class="opinion-avatar">${obtenerInicial(opinion.nombre)}</div>
+                                    <div class="opinion-info">
+                                        <div class="opinion-nombre">${opinion.nombre}</div>
+                                        <div class="opinion-fecha">${formatearFecha(opinion.fecha_creacion)}</div>
+                                    </div>
+                                </div>
+                                <div class="opinion-calificacion">${generarEstrellas(opinion.calificacion)}</div>
+                                <div class="opinion-texto">${opinion.opinion}</div>
+                            </div>
+                        `;
+                        container.innerHTML += opinionHTML;
+                    });
+                } else {
+                    container.innerHTML = '<div class="sin-opiniones">Aún no hay opiniones. ¡Sé el primero en dejar tu opinión!</div>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                const container = document.getElementById('opiniones-container');
+                container.innerHTML = '<div class="sin-opiniones">Error al cargar opiniones</div>';
+            });
+        }
+
+        // Evento del formulario
+        document.getElementById('formulario-opinion').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const calificacion = document.getElementById('calificacion').value;
+            const opinion = document.getElementById('opinion').value;
+            
+            const formData = new FormData();
+            formData.append('nombre', nombre);
+            formData.append('email', email);
+            formData.append('calificacion', calificacion);
+            formData.append('opinion', opinion);
+            
+            fetch('guardar_opinion.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if (data.success) {
+                    // Mostrar mensaje de éxito
+                    document.getElementById('mensaje-exito').style.display = 'block';
+                    
+                    // Limpiar formulario
+                    document.getElementById('formulario-opinion').reset();
+                    
+                    // Recargar opiniones
+                    setTimeout(() => {
+                        cargarOpiniones();
+                        document.getElementById('mensaje-exito').style.display = 'none';
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    }, 1500);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al enviar la opinión');
+            });
+        });
+
+        // Cargar opiniones al abrir la página
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarOpiniones();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

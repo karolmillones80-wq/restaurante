@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Pedido - Restaurante FJDELAZONA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pedido-wrapper {
+            max-width: 600px;
+            margin: 100px auto 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-volver {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #ddd;
+            color: #333;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-volver:hover {
+            background: #ccc;
+        }
+
+        .pedido-titulo h1 {
+            text-align: center;
+            color: rgba(17, 103, 153, 0.9);
+            margin: 0 0 10px 0;
+        }
+
+        .pedido-titulo p {
+            text-align: center;
+            color: #666;
+            margin: 0 0 30px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: rgba(17, 103, 153, 0.9);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: system-ui;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: rgba(17, 103, 153, 0.9);
+            box-shadow: 0 0 8px rgba(17, 103, 153, 0.2);
+        }
+
+        .precio-caja {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .precio-caja h3 {
+            margin: 0;
+            color: rgba(17, 103, 153, 0.9);
+            font-size: 1.5rem;
+        }
+
+        .precio-caja p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .promocion-disponible {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 2px solid #c3e6cb;
+            display: none;
+        }
+
+        .promocion-disponible h4 {
+            color: #155724;
+            margin: 0 0 10px 0;
+        }
+
+        .checkbox-grupo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .checkbox-grupo input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-grupo label {
+            margin: 0;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .btn-registrar {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(17, 103, 153, 0.9), rgba(3, 28, 43, 0.9));
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registrar:hover {
+            background: linear-gradient(135deg, rgba(17, 103, 153, 1), rgba(3, 28, 43, 1));
+            transform: scale(1.02);
+        }
+
+        .mensaje-exito {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: none;
+            border: 2px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="pedido-wrapper">
+    <a href="index.html" class="btn-volver">← Volver al Menú</a>
+
+    <div class="pedido-titulo">
+        <h1>Registrar Pedido</h1>
+        <p>Completa los datos de tu pedido</p>
+    </div>
+
+    <div id="mensaje-exito" class="mensaje-exito">
+        ✓ ¡Pedido registrado exitosamente!
+    </div>
+
+    <!-- PROMOCIÓN DISPONIBLE (Solo si es lunes o sábado) -->
+    <div id="promocion-disponible" class="promocion-disponible">
+        <h4>🎉 ¡Promoción Disponible Hoy!</h4>
+        <p>Descuento del 30% en todos nuestros platos principales.</p>
+        <div class="checkbox-grupo">
+            <input type="checkbox" id="aplicar_promocion" name="aplicar_promocion">
+            <label for="aplicar_promocion">Quiero aplicar la promoción (30% DESC)</label>
+        </div>
+        <div id="preview-descuento" style="display: none; color: #155724; font-weight: bold; text-align: center;">
+            Ahorrarás: S/ <span id="ahorro-monto">0.00</span>
+        </div>
+    </div>
+
+    <form id="formulario-pedido">
+        <!-- NÚMERO DE MESA -->
+        <div class="form-group">
+            <label for="numero_mesa">Número de Mesa:</label>
+            <input type="number" id="numero_mesa" name="numero_mesa" min="1" placeholder="Ej: 1, 2, 3..." required>
+        </div>
+
+        <!-- NOMBRE DEL CLIENTE -->
+        <div class="form-group">
+            <label for="nombre_cliente">Nombre del Cliente:</label>
+            <input type="text" id="nombre_cliente" name="nombre_cliente" placeholder="Tu nombre completo" required>
+        </div>
+
+        <!-- PLATO SELECCIONADO -->
+        <div class="form-group">
+            <label for="plato">Plato Seleccionado:</label>
+            <select id="plato" name="plato" required>
+                <option value="">Selecciona un plato</option>
+                <!-- ENTRADAS -->
+                <optgroup label="🥘 ENTRADAS CRIOLLA">
+                    <option value="Causa Limeña">Causa Limeña</option>
+                    <option value="Papa a la Huancaína">Papa a la Huancaína</option>
+                    <option value="Anticucho">Anticucho</option>
+                </optgroup>
+                <!-- PLATOS PRINCIPALES -->
+                <optgroup label="🍽️ PLATOS PRINCIPALES">
+                    <option value="Aji de Gallina">Aji de Gallina</option>
+                    <option value="Lomo Saltado">Lomo Saltado</option>
+                    <option value="Ceviche">Ceviche</option>
+                    <option value="Tiradito">Tiradito</option>
+                    <option value="Rocoto Relleno">Rocoto Relleno</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- TAMAÑO (Personal, Mediano, Familiar) -->
+        <div class="form-group" id="grupo-tamano" style="display: none;">
+            <label for="tamano">Tamaño del Plato:</label>
+            <select id="tamano" name="tamano" required>
+                <option value="">Selecciona tamaño</option>
+            </select>
+        </div>
+
+        <!-- CHECKBOX PARA AGRANDAR -->
+        <div class="checkbox-grupo" id="grupo-agrandar" style="display: none; background: white; border: 2px solid #e0e0e0;">
+            <input type="checkbox" id="agrandar" name="agrandar">
+            <label for="agrandar">Agrandar plato (+S/ 15.00)</label>
+        </div>
+
+        <!-- MOSTRAR PRECIO -->
+        <div class="precio-caja">
+            <h3>Precio Final: S/ <span id="precio-final">0.00</span></h3>
+            <p id="desglose-precio"></p>
+        </div>
+
+        <!-- BOTÓN ENVIAR -->
+        <button type="submit" class="btn-registrar">Registrar Pedido</button>
+    </form>
+</div>
+
+<script>
+    // Precios de cada plato según tamaño
+    const platoConfig = {
+        'Aji de Gallina': { 
+            tamanos: { 
+                'Personal': 30, 
+                'Mediano': 45, 
+                'Familiar': 60 
+            } 
+        },
+        'Causa Limeña': { 
+            tamanos: { 
+                'Personal': 25, 
+                'Mediano': 38, 
+                'Familiar': 50 
+            } 
+        },
+        'Ceviche': { 
+            tamanos: { 
+                'Personal': 20, 
+                'Mediano': 35, 
+                'Familiar': 58 
+            } 
+        },
+        'Lomo Saltado': { 
+            tamanos: { 
+                'Personal': 30, 
+                'Mediano': 45, 
+                'Familiar': 60 
+            } 
+        },
+        'Papa a la Huancaína': { 
+            tamanos: { 
+                'Personal': 20, 
+                'Mediano': 30, 
+                'Familiar': 45 
+            } 
+        },
+        'Anticucho': { 
+            tamanos: { 
+                'Personal': 25, 
+                'Mediano': 40, 
+                'Familiar': 55 
+            } 
+        },
+        'Tiradito': { 
+            tamanos: { 
+                'Personal': 35, 
+                'Mediano': 50, 
+                'Familiar': 70 
+            } 
+        },
+        'Rocoto Relleno': { 
+            tamanos: { 
+                'Personal': 28, 
+                'Mediano': 42, 
+                'Familiar': 58 
+            } 
+        }
+    };
+
+    const platoSelect = document.getElementById('plato');
+    const tamanoSelect = document.getElementById('tamano');
+    const grupoTamano = document.getElementById('grupo-tamano');
+    const grupoAgrandar = document.getElementById('grupo-agrandar');
+    const checkboxAgrandar = document.getElementById('agrandar');
+    const checkboxPromocion = document.getElementById('aplicar_promocion');
+    const precioFinal = document.getElementById('precio-final');
+    const desgloseP = document.getElementById('desglose-precio');
+    const promocionDiv = document.getElementById('promocion-disponible');
+    const previewDescuento = document.getElementById('preview-descuento');
+    const ahorroMonto = document.getElementById('ahorro-monto');
+
+    // Verificar si hoy es lunes o sábado
+    function verificarPromocionDisponible() {
+        const hoy = new Date().getDay();
+        if (hoy === 1 || hoy === 6) { // 1 = lunes, 6 = sábado
+            promocionDiv.style.display = 'block';
+        } else {
+            promocionDiv.style.display = 'none';
+            checkboxPromocion.checked = false;
+        }
+    }
+
+    // Cuando se selecciona un plato
+    platoSelect.addEventListener('change', function() {
+        const platoSeleccionado = this.value;
+        
+        if (platoSeleccionado && platoConfig[platoSeleccionado]) {
+            grupoTamano.style.display = 'block';
+            grupoAgrandar.style.display = 'flex';
+            
+            tamanoSelect.innerHTML = '<option value="">Selecciona tamaño</option>';
+            
+            for (let tamano in platoConfig[platoSeleccionado].tamanos) {
+                const option = document.createElement('option');
+                option.value = tamano;
+                option.textContent = tamano;
+                tamanoSelect.appendChild(option);
+            }
+            
+            actualizarPrecio();
+        } else {
+            grupoTamano.style.display = 'none';
+            grupoAgrandar.style.display = 'none';
+            actualizarPrecio();
+        }
+    });
+
+    tamanoSelect.addEventListener('change', actualizarPrecio);
+    checkboxAgrandar.addEventListener('change', actualizarPrecio);
+    checkboxPromocion.addEventListener('change', actualizarPrecio);
+
+    // Función para actualizar el precio
+    function actualizarPrecio() {
+        const plato = platoSelect.value;
+        const tamano = tamanoSelect.value;
+        const agrandar = checkboxAgrandar.checked;
+        const aplicarPromocion = checkboxPromocion.checked;
+
+        if (plato && tamano && platoConfig[plato]) {
+            let precio = platoConfig[plato].tamanos[tamano];
+            const costo_agrandar = agrandar ? 15 : 0;
+            let total = precio + costo_agrandar;
+
+            let desglose = `${tamano}: S/ ${precio.toFixed(2)}`;
+            if (agrandar) {
+                desglose += ` + Agrandar: S/ ${costo_agrandar.toFixed(2)}`;
+            }
+
+            // Si aplicó promoción, mostrar descuento
+            if (aplicarPromocion) {
+                const descuento = (total * 0.30); // 30% de descuento
+                total = total - descuento;
+                desglose += ` - Descuento 30%: S/ ${descuento.toFixed(2)}`;
+                ahorroMonto.textContent = descuento.toFixed(2);
+                previewDescuento.style.display = 'block';
+            } else {
+                previewDescuento.style.display = 'none';
+            }
+
+            precioFinal.textContent = total.toFixed(2);
+            desgloseP.textContent = desglose;
+        } else {
+            precioFinal.textContent = '0.00';
+            desgloseP.textContent = '';
+            previewDescuento.style.display = 'none';
+        }
+    }
+
+    // Cuando se envía el formulario
+    document.getElementById('formulario-pedido').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const numero_mesa = document.getElementById('numero_mesa').value;
+        const nombre_cliente = document.getElementById('nombre_cliente').value;
+        const plato = document.getElementById('plato').value;
+        const tamano = document.getElementById('tamano').value;
+        const agrandar = document.getElementById('agrandar').checked ? 1 : 0;
+        const aplicar_promocion = document.getElementById('aplicar_promocion').checked ? 1 : 0;
+        const precio_final = parseFloat(document.getElementById('precio-final').textContent);
+
+        if (!numero_mesa || !nombre_cliente || !plato || !tamano) {
+            alert('Por favor completa todos los campos');
+            return;
+        }
+
+        const precio_original = platoConfig[plato].tamanos[tamano] + (agrandar ? 15 : 0);
+
+        const formData = new FormData();
+        formData.append('numero_mesa', numero_mesa);
+        formData.append('nombre_cliente', nombre_cliente);
+        formData.append('plato', plato);
+        formData.append('tamano', tamano);
+        formData.append('agrandar', agrandar);
+        formData.append('precio_original', precio_original);
+        formData.append('precio_final', precio_final);
+        formData.append('aplicar_promocion', aplicar_promocion);
+
+        fetch('guardar_pedido.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+            if (data.success) {
+                const mensaje = document.getElementById('mensaje-exito');
+                
+                if (data.promocion_aplicada) {
+                    mensaje.innerHTML = `✓ ¡Pedido registrado exitosamente!<br>💰 Descuento aplicado: S/ ${data.descuento.toFixed(2)}<br>Precio final: S/ ${data.precio_final.toFixed(2)}`;
+                } else {
+                    mensaje.innerHTML = `✓ ¡Pedido registrado exitosamente!<br>Precio: S/ ${data.precio_final.toFixed(2)}`;
+                }
+                
+                mensaje.style.display = 'block';
+                document.getElementById('formulario-pedido').style.display = 'none';
+                
+                setTimeout(() => {
+                    document.getElementById('formulario-pedido').reset();
+                    document.getElementById('formulario-pedido').style.display = 'block';
+                    mensaje.style.display = 'none';
+                    grupoTamano.style.display = 'none';
+                    grupoAgrandar.style.display = 'none';
+                    previewDescuento.style.display = 'none';
+                    verificarPromocionDisponible();
+                }, 3000);
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error al registrar pedido');
+        });
+    });
+
+    // Inicializar verificación de promoción
+    verificarPromocionDisponible();
+</script>
+
+</body>
+</html>
